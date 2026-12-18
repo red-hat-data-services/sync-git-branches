@@ -1,11 +1,13 @@
-FROM alpine:latest
+FROM registry.access.redhat.com/ubi9/ubi-minimal:latest
 
-RUN apk add --no-cache \
+RUN rpm -e --nodeps curl-minimal && \
+	microdnf install -y \
 	bash \
 	git \
 	curl \
 	jq \
-  openssh-client
+	openssh-clients && \
+	microdnf clean all
 
 WORKDIR /script
 
